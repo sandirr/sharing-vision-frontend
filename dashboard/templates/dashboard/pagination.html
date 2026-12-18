@@ -1,7 +1,0 @@
-{% if page_obj.has_other_pages %}
-<nav aria-label="Halaman" class="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
-  {% if page_obj.has_previous %}<a class="btn bg-white" href="{% querystring page=page_obj.previous_page_number %}" rel="prev">← Sebelumnya</a>{% endif %}
-  <span class="font-bold max-sm:order-first max-sm:w-full max-sm:text-center">Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a class="btn bg-white" href="{% querystring page=page_obj.next_page_number %}" rel="next">Berikutnya →</a>{% endif %}
-</nav>
-{% endif %}

@@ -1,20 +1,16 @@
-/* Sumber tampilan. Hasilnya (dashboard/static/style.css) dibuat dengan `npm run build`. */
-@import "tailwindcss" source(none);
-@source "./dashboard/templates";
-@source "./dashboard/templatetags";
-@source "./dashboard/static/form.js";
-/* Dirangkai di template dari nama status, jadi tidak terbaca otomatis. */
+@import "tailwindcss";
+/* Dirangkai dari nama status, jadi tidak terbaca otomatis. */
 @source inline("{bg,fill}-{publish,draft,thrash}");
 
 @font-face {
   font-family: "Fredoka";
-  src: url("fonts/fredoka.woff2") format("woff2");
+  src: url("./fonts/fredoka.woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Nunito";
-  src: url("fonts/nunito.woff2") format("woff2");
+  src: url("./fonts/nunito.woff2") format("woff2");
   font-weight: 200 1000;
   font-display: swap;
 }

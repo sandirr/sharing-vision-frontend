@@ -1,9 +1,0 @@
-<div class="flex flex-col items-center px-6 py-12 text-center sm:py-16">
-  <svg viewBox="0 0 48 48" class="mb-5 size-28 fill-{{ color }}" aria-hidden="true">
-    <path d="M5 12a4 4 0 0 1 4-4h10l5 6h15a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" class="stroke-ink" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M17 24v2M31 24v2M19 32q5 4 10 0" class="fill-none stroke-ink" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <h2 class="text-2xl sm:text-3xl">{{ title }}</h2>
-  <p class="mt-2 max-w-sm text-lg text-pretty">{{ text }}</p>
-  {% if show_button %}<a href="{% url 'add-new' %}" class="btn mt-6 bg-draft">Tulis artikel</a>{% endif %}
-</div>
