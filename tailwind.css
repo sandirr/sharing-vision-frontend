@@ -1,0 +1,71 @@
+/* Sumber tampilan. Hasilnya (dashboard/static/style.css) dibuat dengan `npm run build`. */
+@import "tailwindcss" source(none);
+@source "./dashboard/templates";
+@source "./dashboard/templatetags";
+@source "./dashboard/static/form.js";
+/* Dirangkai di template dari nama status, jadi tidak terbaca otomatis. */
+@source inline("{bg,fill}-{publish,draft,thrash}");
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-display: "Fredoka", system-ui, sans-serif;
+
+  --color-ink: #1d2b53;
+  --color-paper: #eaf4ff;
+
+  --color-publish: #63d897;
+  --color-draft: #ffd24a;
+  --color-thrash: #ff9c94;
+
+  --color-sun: #ffd977;
+  --color-mint: #93e6c0;
+  --color-coral: #ffb3a1;
+  --color-sky: #9ad5ff;
+  --color-lilac: #d3c2ff;
+  --color-lime: #d5ee80;
+
+  --animate-wiggle: wiggle 0.35s ease-in-out;
+  @keyframes wiggle {
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2 { @apply font-display font-semibold text-balance; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-ink; }
+}
+
+@layer components {
+  /* Tombol timbul: naik sedikit saat disentuh kursor, turun saat ditekan. */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink px-5 py-2
+      font-display text-lg font-medium text-ink shadow-[0_4px_0_var(--color-ink)] transition duration-100
+      hover:-translate-y-0.5 hover:shadow-[0_6px_0_var(--color-ink)]
+      active:translate-y-1 active:shadow-none motion-reduce:transition-none;
+  }
+  .icon { @apply size-5 shrink-0 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]; }
+  .icon-btn {
+    @apply inline-grid size-11 cursor-pointer place-items-center rounded-full border-2 border-ink bg-white transition-colors
+      disabled:cursor-not-allowed disabled:opacity-35 motion-safe:enabled:hover:[&_svg]:animate-wiggle;
+  }
+  .chip { @apply inline-block max-w-full rounded-2xl border-2 border-ink px-3 py-0.5 text-sm font-bold wrap-anywhere; }
+  .input {
+    @apply w-full rounded-2xl border-2 border-ink bg-white px-4 py-3 text-lg transition-shadow
+      focus:shadow-[0_0_0_4px_var(--color-draft)] focus:outline-none aria-invalid:bg-thrash/15;
+  }
+}

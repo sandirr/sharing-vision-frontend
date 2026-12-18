@@ -1,0 +1,30 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Article</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <header class="mx-auto flex max-w-5xl flex-col gap-4 px-4 pt-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <a href="{% url 'all-posts' %}" class="flex items-center gap-2 self-start font-display text-2xl font-semibold">
+      <img src="{% static 'favicon.svg' %}" alt="" class="size-10"> Article
+    </a>
+    {% with page=request.resolver_match.url_name current="bg-ink text-white" other="hover:bg-paper" %}
+    <nav aria-label="Menu utama" class="grid grid-cols-3 gap-1 rounded-full border-2 border-ink bg-white p-1 text-center font-display font-medium sm:flex">
+      <a href="{% url 'all-posts' %}" {% if page == "all-posts" %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 sm:px-5 {% if page == 'all-posts' %}{{ current }}{% else %}{{ other }}{% endif %}">All Posts</a>
+      <a href="{% url 'add-new' %}" {% if page == "add-new" %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 sm:px-5 {% if page == 'add-new' %}{{ current }}{% else %}{{ other }}{% endif %}">Add New</a>
+      <a href="{% url 'preview' %}" {% if page == "preview" %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 sm:px-5 {% if page == 'preview' %}{{ current }}{% else %}{{ other }}{% endif %}">Preview</a>
+    </nav>
+    {% endwith %}
+  </header>
+  <main class="mx-auto max-w-5xl px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
+    {% for message in messages %}
+    <p role="status" class="mb-6 rounded-2xl border-2 border-ink px-4 py-3 font-bold wrap-anywhere {% if message.tags == 'error' %}bg-thrash{% else %}bg-publish{% endif %}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

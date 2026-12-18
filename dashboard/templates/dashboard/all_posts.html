@@ -1,0 +1,65 @@
+{% extends "dashboard/base.html" %}
+{% load article_style %}
+{% block title %}All Posts{% endblock %}
+{% block content %}
+<h1 class="mb-6 text-4xl sm:text-5xl">All Posts</h1>
+
+{# Tab dan isinya dibuat seperti map arsip: tab aktif menyatu dengan map di bawahnya. #}
+<div class="flex items-end gap-1.5 px-3 sm:gap-2 sm:px-6">
+  {% for tab in tabs %}
+  <a href="?status={{ tab.status }}" {% if tab.status == active_status %}aria-current="page"{% endif %}
+     class="flex items-center justify-center gap-1 rounded-t-2xl border-2 border-b-0 border-ink px-1.5 font-display text-[15px] font-medium max-sm:grow sm:gap-2 sm:px-6 sm:text-lg bg-{{ tab.status }}
+            {% if tab.status == active_status %}relative -mb-0.5 pt-3 pb-3.5{% else %}py-2 transition-[padding] hover:pb-3 motion-reduce:transition-none{% endif %}">
+    {{ tab.label }}
+    <span class="min-w-6 rounded-full bg-white px-1.5 text-center text-sm leading-6">{{ tab.count }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="rounded-3xl border-2 border-ink p-2.5 shadow-[0_6px_0_var(--color-ink)] sm:p-4 bg-{{ active_status }}">
+  <div class="rounded-2xl border-2 border-ink bg-white">
+    {% if page_obj.object_list %}
+    {# Di ponsel tiap baris menjadi kartu. Atribut role menjaga maknanya tetap tabel bagi pembaca layar. #}
+    <table role="table" class="w-full text-left max-sm:block">
+      <thead role="rowgroup" class="font-display max-sm:sr-only">
+        <tr role="row" class="border-b-2 border-ink">
+          <th role="columnheader" class="px-6 py-3 font-medium">Title</th>
+          <th role="columnheader" class="px-3 py-3 font-medium">Category</th>
+          <th role="columnheader" class="px-6 py-3 font-medium">Action</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" class="divide-y-2 divide-ink/10 max-sm:block">
+        {% for post in page_obj %}
+        <tr role="row" class="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-2 max-sm:p-4">
+          <td role="cell" class="text-lg leading-snug font-bold wrap-anywhere sm:px-6 sm:py-4">{{ post.title }}</td>
+          <td role="cell" class="max-sm:col-start-1 sm:max-w-56 sm:min-w-32 sm:px-3 sm:py-4"><span class="chip {{ post.category|category_color }}">{{ post.category }}</span></td>
+          <td role="cell" class="whitespace-nowrap max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1 max-sm:self-center sm:px-6 sm:py-4">
+            <a class="icon-btn hover:bg-draft motion-safe:hover:[&_svg]:animate-wiggle" href="{% url 'edit-post' post.id %}" title="Edit" aria-label="Edit {{ post.title }}">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>
+            </a>
+            <form method="post" action="{% url 'thrash-post' post.id %}" class="ml-1 inline-block">
+              {% csrf_token %}
+              {% if post.status == "thrash" %}
+              <button class="icon-btn" disabled title="Sudah ada di Trashed" aria-label="{{ post.title }} sudah ada di Trashed">
+              {% else %}
+              <button class="icon-btn hover:bg-thrash" title="Pindahkan ke Trashed" aria-label="Pindahkan {{ post.title }} ke Trashed">
+              {% endif %}
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% elif active_status == "publish" %}
+      {% include "dashboard/empty.html" with color="publish" title="Belum ada artikel yang terbit" text="Artikel yang kamu publish akan muncul di sini dan di Preview." show_button=True %}
+    {% elif active_status == "draft" %}
+      {% include "dashboard/empty.html" with color="draft" title="Belum ada draft" text="Belum yakin dengan tulisanmu? Simpan dulu sebagai draft." show_button=True %}
+    {% else %}
+      {% include "dashboard/empty.html" with color="thrash" title="Bersih, tidak ada sampah" text="Artikel yang dibuang akan menunggu di sini." %}
+    {% endif %}
+  </div>
+</div>
+{% include "dashboard/pagination.html" %}
+{% endblock %}
